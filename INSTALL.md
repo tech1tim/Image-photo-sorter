@@ -1,5 +1,16 @@
 # Installation Guide
 
+> **PCs and laptops only.** Image Sorter is designed for desktop and laptop
+> computers. It refuses to run on mobile devices (phones, tablets) even when
+> a Python runtime is available on them (e.g. Termux on Android, Pythonista
+> on iOS). If you try to run it on a mobile device, you will see:
+>
+> ```
+> ERROR: Image Sorter is designed for PCs and laptops only.
+> It cannot be run on mobile devices (phones, tablets).
+> Please run on a Windows, macOS, or desktop Linux computer.
+> ```
+
 This guide walks you through installing Image Sorter on **Windows** and
 **macOS** from scratch. No prior Python experience is required, but basic
 terminal use is assumed. If you run into trouble, see the
@@ -24,6 +35,7 @@ terminal use is assumed. If you run into trouble, see the
 | Requirement | Minimum | Recommended |
 | --- | --- | --- |
 | Operating system | Windows 10 (64-bit) or macOS 10.15 Catalina | Windows 11 or macOS 13+ |
+| Device type | PC or laptop (desktop computer) — not a phone or tablet | — |
 | Python | 3.9 | 3.11 or 3.12 |
 | Free disk space | ~200 MB (Python + Pillow + pillow-heif) | 1 GB if scanning a large library |
 | Internet access | Required during install (downloads Pillow + pillow-heif) | — |
@@ -312,6 +324,13 @@ it was installed). Install it and re-run.
 This is the path-safety guard refusing `/etc`, `/usr`, `C:\Windows`, etc.
 Copy the photos you want to sort into a normal user folder first, then
 point the tool at that folder.
+
+### `ERROR: Image Sorter is designed for PCs and laptops only.`
+
+You are running the tool on a mobile device (Android, iOS, or iPadOS),
+even through a mobile Python runtime like Termux or Pythonista. The tool
+refuses to run on mobile platforms. Transfer your photos to a PC or laptop
+running Windows, macOS, or desktop Linux, and run the tool there.
 
 ### `ERROR: output folder cannot be the same as source folder`
 

@@ -1,5 +1,10 @@
 # Image Sorter
 
+> **PCs and laptops only.** This tool is designed for desktop and laptop
+> computers running Windows, macOS, or desktop Linux. It is **not** for
+> mobile devices (phones, tablets). The program refuses to run on Android,
+> iOS, and iPadOS even when a Python runtime is available on them.
+
 A free, security-hardened, cross-platform (**Windows** and **macOS**)
 command-line tool that scans a folder for photos and images, then sorts
 them into `YYYY/MM` folders based on the date they were taken.
@@ -24,7 +29,7 @@ them into `YYYY/MM` folders based on the date they were taken.
 
 | Document | What it covers |
 | --- | --- |
-| **[user_guide.pdf](user_guide.pdf)** | 35-page user guide: quick start, install, CLI reference, worked examples, full security model chapter, troubleshooting, FAQ, appendices |
+| **[user_guide.pdf](user_guide.pdf)** | 37-page user guide: quick start, install, CLI reference, worked examples, full security model chapter, troubleshooting, FAQ, appendices |
 | **[user_guide.html](user_guide.html)** | HTML source for the user guide, editable |
 | **[INSTALL.md](INSTALL.md)** | Full step-by-step installation guide for Windows and macOS, with troubleshooting |
 | **[SECURITY.md](SECURITY.md)** | Security model, threat model, all twelve security layers, vulnerability reporting |
@@ -86,6 +91,7 @@ python image_sorter.py <source_dir> [options]
 | 0 | Success: every file was processed without errors (some may have been skipped for legitimate reasons). |
 | 1 | One or more files errored. The rest completed. Check the audit log. |
 | 2 | Invalid arguments or a path-safety refusal. No files were processed. |
+| 3 | Mobile platform refusal: the tool detected Android, iOS, or iPadOS and refused to start. |
 
 ## How dates are chosen
 
