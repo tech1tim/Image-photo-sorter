@@ -21,6 +21,7 @@ Security layers (always on unless explicitly disabled):
   - Audit log             : append-only CSV of every operation
   - Manifest              : JSON manifest of every operation, written at the end
   - Strict mode (--strict): fail on first error, refuse symlinks, require EXIF
+  - Platform check        : refuse to run on mobile OSes (Android, iOS, iPadOS)
 
 Cross-platform: Windows and macOS. Free and open source (MIT).
 Requires Python 3.9+ and the libraries listed in requirements.txt
@@ -35,6 +36,7 @@ import datetime
 import hashlib
 import json
 import os
+import platform
 import random
 import shutil
 import stat
@@ -115,6 +117,62 @@ SYSTEM_DIRS_WINDOWS = (
     "C:\\ProgramData",
     "C:\\$Recycle.Bin",
 )
+
+
+# === Platform check (PCs and laptops only) =================================
+
+# Image Sorter is designed for desktop and laptop computers only.
+# It refuses to run on mobile operating systems (Android, iOS, iPadOS)
+# even when a Python runtime is available on them (e.g. Termux, Pythonista).
+
+def is_mobile_platform() -> bool:
+    """True if the current Python interpreter is running on a mobile OS."""
+    plat = sys.platform
+
+    # --- iOS / iPadOS -------------------------------------------------------
+    # Pythonista and similar iOS Python environments report 'ios' or set
+    # the PYTHONISTA environment variable. iPadOS shares the iOS stack.
+    if plat == "ios":
+        return True
+    if "PYTHONISTA" in os.environ:
+        return True
+    # /var/mobile is the iOS user home directory root.
+    if os.path.isdir("/var/mobile"):
+        return True
+
+    # --- Android -----------------------------------------------------------
+    # Termux sets PYTHONPATH and installs into /data/data/com.termux.
+    if os.path.isdir("/data/data/com.termux"):
+        return True
+    # ANDROID_ROOT is set on every Android boot.
+    if os.environ.get("ANDROID_ROOT", "").startswith("/system"):
+        return True
+    # /system/bin exists on Android but not on desktop Linux distributions.
+    if plat.startswith("linux") and os.path.isdir("/system/bin"):
+        return True
+    # Some Android Python runtimes report 'android' directly.
+    if plat == "android":
+        return True
+    # QPython / Chaquopy leak the word 'android' into platform.release().
+    try:
+        if "android" in platform.release().lower():
+            return True
+    except Exception:
+        pass
+
+    return False
+
+
+def check_platform() -> None:
+    """Refuse to run on mobile devices. Exits with code 3 on refusal."""
+    if is_mobile_platform():
+        print(
+            "ERROR: Image Sorter is designed for PCs and laptops only.\n"
+            "It cannot be run on mobile devices (phones, tablets).\n"
+            "Please run on a Windows, macOS, or desktop Linux computer.\n",
+            file=sys.stderr,
+        )
+        sys.exit(3)
 
 
 # === Security: path safety =================================================
@@ -723,6 +781,7 @@ def parse_size(s: str) -> Optional[int]:
 # === Main ==================================================================
 
 def main(argv: Optional[list] = None) -> int:
+    check_platform()
     args = build_parser().parse_args(argv)
 
     source = Path(args.source).expanduser().resolve()
