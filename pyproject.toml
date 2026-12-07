@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "image-sorter"
+version = "1.0.0"
+description = "Scan a folder for photos and images, then sort them into YYYY/MM folders by the date they were taken."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "tech1tim" }]
+keywords = ["image", "photo", "sorter", "exif", "organizer", "heic"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics",
+]
+dependencies = [
+    "Pillow>=10.0.0",
+    "pillow-heif>=0.13.0",
+]
+
+[project.scripts]
+image-sorter = "image_sorter:main"
+
+[project.urls]
+Homepage = "https://github.com/tech1tim/Image-image-sorter"
+Issues = "https://github.com/tech1tim/Image-image-sorter/issues"
+
+[tool.setuptools]
+py-modules = ["image_sorter"]
