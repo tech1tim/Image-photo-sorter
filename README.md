@@ -9,6 +9,33 @@ A free, security-hardened, cross-platform (**Windows** and **macOS**)
 command-line tool that scans a folder for photos and images, then sorts
 them into `YYYY/MM` folders based on the date they were taken.
 
+**Two interfaces are included:**
+
+- **GUI app** — `image_sorter_app.py` (or `run_app.bat` / `run_app.command`).
+  A desktop application with a classic white interface. No login required —
+  just open and sort. Folder pickers, checkboxes for every option, live log,
+  progress bar, status bar.
+- **CLI tool** — `image_sorter.py`. The original command-line interface,
+  for scripting and automation.
+
+## Quick start with the GUI
+
+```bash
+pip install -r requirements.txt
+
+# Windows
+run_app.bat
+
+# macOS
+./run_app.command
+
+# Or directly
+python image_sorter_app.py
+```
+
+No login. No account. No network. Just pick a source folder, pick an output
+folder, click **Dry Run** to preview, then click **Sort Now** to sort.
+
 - Free and open source (MIT)
 - Python 3.9+
 - Works on Windows and macOS (Linux too)
@@ -33,6 +60,19 @@ them into `YYYY/MM` folders based on the date they were taken.
 | **[user_guide.html](user_guide.html)** | HTML source for the user guide, editable |
 | **[INSTALL.md](INSTALL.md)** | Full step-by-step installation guide for Windows and macOS, with troubleshooting |
 | **[SECURITY.md](SECURITY.md)** | Security model, threat model, all twelve security layers, vulnerability reporting |
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `image_sorter_app.py` | **GUI app** — desktop application, no login required |
+| `image_sorter.py` | **CLI tool** — command-line interface for scripting |
+| `run_app.bat` | Windows launcher for the GUI app |
+| `run_app.command` | macOS/Linux launcher for the GUI app |
+| `run.bat` | Windows launcher for the CLI tool |
+| `run.command` | macOS/Linux launcher for the CLI tool |
+| `requirements.txt` | Python dependencies (Pillow + pillow-heif) |
+| `pyproject.toml` | Enables `pip install .` and the `image-sorter` console script |
 
 ## Quick install
 
